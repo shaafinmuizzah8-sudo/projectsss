@@ -1,10 +1,5 @@
 
 <?php
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 
-try {
-    db();
-    echo "Island Xpress database connected successfully!";
-} catch (PDOException $e) {
-    echo "Database connection failed: " . $e->getMessage();
-}
+echo "Island Xpress configuration loaded successfully!";
