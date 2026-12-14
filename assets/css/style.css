@@ -1,4 +1,7 @@
-/* GENERAL SETTINGS */
+/* =====================================
+   GENERAL SETTINGS
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -8,17 +11,25 @@
 body {
     font-family: Arial, sans-serif;
     background-color: #f4f6fa;
+    color: #334155;
 }
 
-/* DASHBOARD LAYOUT */
+/* =====================================
+   DASHBOARD LAYOUT
+===================================== */
+
 .dashboard-wrapper {
     display: flex;
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+/* =====================================
+   SIDEBAR
+===================================== */
+
 .sidebar {
     width: 250px;
+    min-width: 250px;
     background-color: #0b1f3a;
     color: white;
     padding: 25px 15px;
@@ -26,7 +37,6 @@ body {
     flex-direction: column;
 }
 
-/* BRAND */
 .brand {
     text-align: center;
     padding-bottom: 30px;
@@ -44,7 +54,6 @@ body {
     margin-top: 5px;
 }
 
-/* SIDEBAR MENU */
 .sidebar-menu {
     list-style: none;
     padding: 0;
@@ -71,6 +80,7 @@ body {
 }
 
 /* LOGOUT */
+
 .sidebar-footer {
     margin-top: auto;
     padding-top: 25px;
@@ -88,9 +98,13 @@ body {
     background-color: #263b55;
 }
 
-/* MAIN CONTENT */
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
 .main-content {
     flex: 1;
+    min-width: 0;
     padding: 35px;
 }
 
@@ -99,12 +113,14 @@ body {
     font-weight: bold;
 }
 
-/* DASHBOARD HEADER */
 .dashboard-header {
     margin-bottom: 30px;
 }
 
-/* DASHBOARD CARDS */
+/* =====================================
+   DASHBOARD CARDS
+===================================== */
+
 .dashboard-cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -129,21 +145,10 @@ body {
     font-weight: bold;
 }
 
-/* RESPONSIVE */
-@media (max-width: 992px) {
-    .dashboard-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
+/* =====================================
+   RECENT PARCEL SECTION
+===================================== */
 
-@media (max-width: 576px) {
-    .dashboard-cards {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* RECENT PARCEL SECTION */
 .recent-parcels {
     background: #ffffff;
     margin-top: 30px;
@@ -171,27 +176,383 @@ body {
     font-weight: 600;
 }
 
-/* TABLE DESIGN */
-.recent-parcels table {
-    min-width: 900px;
-    margin-bottom: 0;
+/* =====================================
+   PARCEL TABLE
+===================================== */
+
+.parcel-table-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
 
-.recent-parcels thead th {
+.parcel-table {
+    min-width: 1000px;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.parcel-table thead th {
     background-color: #0b1f3a;
     color: white;
-    padding: 15px;
+    padding: 16px 14px;
     font-size: 13px;
+    font-weight: 600;
     white-space: nowrap;
+    border: none;
 }
 
-.recent-parcels tbody td {
-    padding: 15px;
+.parcel-table thead th:first-child {
+    border-radius: 8px 0 0 0;
+}
+
+.parcel-table thead th:last-child {
+    border-radius: 0 8px 0 0;
+}
+
+.parcel-table tbody td {
+    padding: 15px 14px;
     color: #334155;
     font-size: 14px;
+    vertical-align: middle;
     white-space: nowrap;
+    border-bottom: 1px solid #e2e8f0;
 }
 
-.recent-parcels tbody tr:hover {
-    background-color: #f1f5f9;
+.parcel-table tbody tr:hover td {
+    filter: brightness(0.97);
+}
+
+/* =====================================
+   STATUS BADGES
+===================================== */
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-delivered {
+    background-color: #d1fae5;
+    color: #047857;
+}
+
+.status-returned {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+.status-pending {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+/* =====================================
+   ADD / EDIT PARCEL FORM
+===================================== */
+
+.parcel-form-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    max-width: 1000px;
+}
+
+.parcel-form-header {
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.parcel-form-header h4 {
+    color: #0b1f3a;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.parcel-form-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.parcel-form .form-label {
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.parcel-form .form-control,
+.parcel-form .form-select {
+    min-height: 46px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+.parcel-form .form-control:focus,
+.parcel-form .form-select:focus {
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn-primary-custom {
+    background-color: #1d4ed8;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary-custom:hover {
+    background-color: #163eaf;
+    color: white;
+}
+
+.btn-cancel-custom {
+    background-color: #e2e8f0;
+    color: #334155;
+    padding: 11px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.btn-cancel-custom:hover {
+    background-color: #cbd5e1;
+    color: #0b1f3a;
+}
+
+.parcel-action-btn {
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 4px;
+}
+
+/* =====================================
+   ALERT MESSAGES
+===================================== */
+
+.parcel-alert {
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.parcel-alert-success {
+    background-color: #d1fae5;
+    color: #047857;
+}
+
+.parcel-alert-error {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .parcel-form-card,
+    .parcel-table-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+.parcel-form-card {
+    background: white !important;
+    padding: 30px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08) !important;
+    max-width: 1000px;
+}
+
+.parcel-form .form-control,
+.parcel-form .form-select {
+    min-height: 46px !important;
+    border-radius: 8px !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+
+/* =====================================
+   PARCEL MANAGEMENT IMPROVEMENTS
+===================================== */
+
+.parcel-table-card .section-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.parcel-table-card .section-header h4 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.parcel-table tbody tr {
+    transition: 0.2s;
+}
+
+.parcel-table tbody tr:hover {
+    filter: brightness(0.96);
+}
+
+.parcel-table tbody td {
+    vertical-align: middle;
+}
+
+.parcel-table tbody td strong {
+    color: #0b1f3a;
+}
+
+.parcel-table form {
+    margin: 0;
+}
+
+.parcel-table .btn-primary {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+    border-radius: 6px;
+}
+
+.parcel-table .btn-primary:hover {
+    background-color: #163eaf;
+}
+
+.parcel-table .btn-outline-danger {
+    border-radius: 6px;
+}
+
+/* STATUS ROW COLOURS */
+
+.parcel-table tbody tr:has(.status-delivered) td {
+    background-color: #f0fdf4;
+}
+
+.parcel-table tbody tr:has(.status-returned) td {
+    background-color: #fff7ed;
+}
+
+.parcel-table tbody tr:has(.status-pending) td {
+    background-color: #ffffff;
+}
+
+/* RESPONSIVE TABLE */
+
+@media (max-width: 768px) {
+
+    .parcel-table-card {
+        padding: 15px;
+    }
+
+    .parcel-table-card .section-header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+}
+
+
+/* 3rd Party Report - Print Layout */
+
+@media print {
+
+    body {
+        background: white !important;
+    }
+
+    .sidebar,
+    .dashboard-header,
+    form,
+    button,
+    .navbar {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    .parcel-table-card {
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+    }
+
+    .parcel-table-card table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    .parcel-table-card th,
+    .parcel-table-card td {
+        border: 1px solid black !important;
+        color: black !important;
+        padding: 8px !important;
+    }
+
+    h3,
+    h4,
+    h5 {
+        color: black !important;
+    }
 }
